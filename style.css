@@ -1,0 +1,81 @@
+/* Basic reset & fonts */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html,body { height:100%; }
+body {
+  font-family: 'Montserrat', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color:#111827;
+  background:#f7f7f8;
+  line-height:1.4;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* Container */
+.container { max-width:1100px; margin:0 auto; padding:1rem; }
+
+/* Header */
+.site-header { background:#fff; border-bottom:1px solid #e6e6e9; position:sticky; top:0; z-index:20; }
+.header-inner { display:flex; gap:1rem; align-items:center; justify-content:space-between; padding:0.8rem 0; }
+.brand { display:flex; gap:0.8rem; align-items:center; }
+.logo { width:44px; height:44px; background:#111827; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; border-radius:8px; }
+.primary-nav ul { list-style:none; display:flex; gap:1rem; }
+.primary-nav a { text-decoration:none; color:#374151; padding:0.25rem 0.5rem; }
+.header-actions { display:flex; gap:0.75rem; align-items:center; }
+.search-form input { padding:0.4rem 0.6rem; border-radius:8px; border:1px solid #e5e7eb; }
+
+/* Buttons */
+.btn { border:0; background:#e5e7eb; padding:0.5rem 0.8rem; border-radius:8px; cursor:pointer; }
+.btn.primary { background:#111827; color:#fff; }
+.btn.ghost { background:transparent; border:1px solid #111827; color:#111827; }
+.btn.small { padding:0.35rem 0.6rem; font-size:0.9rem }
+
+/* Flash sale */
+.flash-sale { display:flex; gap:1rem; align-items:center; background:#fff; margin-top:1rem; padding:0.8rem; border-radius:8px; border:1px solid #eee; }
+.flash-label { background:#fde68a; padding:0.2rem 0.5rem; border-radius:6px; font-weight:700; }
+
+/* Hero */
+.hero { display:flex; gap:2rem; align-items:center; margin:1.2rem 0; }
+.hero-left { flex:1; }
+.hero-right { flex:1; display:flex; align-items:center; justify-content:center; }
+.hero-image {
+  width:100%; height:320px; background-size:cover; background-position:center; border-radius:12px;
+  box-shadow: 0 8px 24px rgba(17,24,39,0.06);
+}
+
+/* Catalog layout */
+.catalog { display:flex; gap:1.2rem; align-items:flex-start; }
+.filters { width:260px; background:#fff; padding:1rem; border-radius:10px; border:1px solid #eee; }
+.products { flex:1; }
+
+/* Grid */
+.grid { display:grid; grid-template-columns: repeat(auto-fill,minmax(220px,1fr)); gap:1rem; margin-top:1rem; }
+.product-card { background:#fff; border-radius:10px; overflow:hidden; border:1px solid #eee; display:flex; flex-direction:column; transition:transform .18s ease, box-shadow .18s ease; }
+.product-card:hover { transform:translateY(-6px); box-shadow:0 10px 30px rgba(2,6,23,0.06); }
+.product-media { height:180px; background-size:cover; background-position:center; }
+.product-body { padding:0.8rem 1rem; display:flex; flex-direction:column; gap:0.5rem; }
+.product-title { font-size:1rem; }
+.product-desc { color:#6b7280; font-size:0.9rem; }
+.product-meta { margin-top:auto; display:flex; justify-content:space-between; align-items:center; }
+
+/* Small cards */
+.b-grid { display:flex; gap:0.6rem; margin-top:0.6rem; }
+.small-card { background:#fff; padding:0.4rem; display:flex; gap:0.6rem; align-items:center; border-radius:8px; border:1px solid #eee; }
+.small-media { width:70px; height:70px; background-size:cover; background-position:center; border-radius:6px; }
+
+/* Testimonials & newsletter */
+.test-grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap:0.8rem; margin-top:0.6rem; }
+.quote { background:#fff; padding:0.8rem; border-radius:8px; border:1px solid #eee; }
+.newsletter { background:#fff; padding:1rem; border-radius:10px; border:1px solid #eee; margin-top:1rem; }
+
+/* Footer */
+.site-footer { margin-top:2rem; padding:1.2rem 0; background:transparent; }
+.footer-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:1rem; align-items:start; margin-bottom:1rem; }
+.copyright { text-align:center; color:#6b7280; padding-top:0.6rem; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .catalog { flex-direction:column; }
+  .filters { width:100%; order:2; }
+  .hero { flex-direction:column-reverse; }
+  .hero-image { height:260px; }
+  .header-inner { flex-direction:column; gap:0.6rem; align-items:flex-start; }
+}

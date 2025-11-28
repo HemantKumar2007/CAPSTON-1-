@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fashionista — E-commerce Store UI</title>
+
+  <!-- Google fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">F</div>
+        <div>
+          <div class="brand-title">Fashionista</div>
+          <div class="brand-sub">Modern fashion UI</div>
+        </div>
+      </div>
+
+      <nav class="primary-nav" role="navigation" aria-label="Primary">
+        <ul>
+          <li><a href="#featured">Featured</a></li>
+          <li><a href="#shop">Shop</a></li>
+          <li><a href="#bestseller">Best seller</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <form class="search-form" role="search" aria-label="Search products">
+          <label for="search" class="visually-hidden">Search</label>
+          <input id="search" type="search" placeholder="Search products, categories..." />
+        </form>
+        <div class="icons">
+          <button class="btn small">Login</button>
+          <button class="btn small">Cart (0)</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="site-main">
+    <section class="flash-sale container" aria-live="polite">
+      <span class="flash-label">FLASH SALE</span>
+      <p class="flash-copy">Up to 60% off on selected styles — Limited time only</p>
+      <span class="flash-count">Ends soon</span>
+    </section>
+
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="hero-left">
+        <h1 id="hero-title">Summer Collection — Minimal & Modern</h1>
+        <p class="lead">Discover curated looks, clean silhouettes and seasonal picks. Free shipping on orders above ₹1499.</p>
+        <div class="hero-ctas">
+          <a class="btn primary" href="#shop">Shop New Arrivals</a>
+          <a class="btn ghost" href="#featured">Explore Categories</a>
+        </div>
+        <ul class="hero-features">
+          <li>Free Shipping • Easy Returns • Secure Payments</li>
+        </ul>
+      </div>
+
+      <div class="hero-right" aria-hidden="false">
+        <div class="hero-image" role="img" aria-label="Model wearing summer collection"
+          style="background-image:url('/hero.png');"></div>
+      </div>
+    </section>
+
+    <section class="catalog container">
+      <aside class="filters" aria-labelledby="filters-heading">
+        <h2 id="filters-heading">Filters</h2>
+
+        <form class="filters-form" onsubmit="return false;">
+          <fieldset>
+            <legend>Category</legend>
+            <label><input type="checkbox" name="cat" /> Men</label>
+            <label><input type="checkbox" name="cat" /> Women</label>
+            <label><input type="checkbox" name="cat" /> Accessories</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Price</legend>
+            <label class="range-label">Max ₹ <output id="priceOut">2500</output></label>
+            <input type="range" min="0" max="5000" value="2500" id="priceRange" oninput="priceOut.value = value">
+          </fieldset>
+
+          <fieldset>
+            <legend>Color</legend>
+            <div class="colors">
+              <label class="color-swatch" style="background:#111"><input type="radio" name="color" /></label>
+              <label class="color-swatch" style="background:#cbd5e1"><input type="radio" name="color" /></label>
+              <label class="color-swatch" style="background:#fca5a5"><input type="radio" name="color" /></label>
+              <label class="color-swatch" style="background:#fde68a"><input type="radio" name="color" /></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Size</legend>
+            <div class="size-buttons">
+              <button class="chip" type="button">S</button>
+              <button class="chip" type="button">M</button>
+              <button class="chip" type="button">L</button>
+              <button class="chip" type="button">XL</button>
+            </div>
+          </fieldset>
+        </form>
+      </aside>
+
+      <section class="products" aria-labelledby="shop-heading">
+        <div class="products-header">
+          <h2 id="shop-heading">Shop</h2>
+          <div class="sort">
+            <label for="sort" class="visually-hidden">Sort by</label>
+            <select id="sort" aria-label="Sort products">
+              <option>Featured</option>
+              <option>Price: Low to High</option>
+              <option>Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid" id="shop">
+          <!-- Product card template repeated -->
+          <article class="product-card" aria-labelledby="p1">
+            <div class="product-media" role="img" aria-label="Minimal Tee — White"
+              style="background-image:url('/whitet.png');"></div>
+            <div class="product-body">
+              <h3 id="p1" class="product-title">Minimal Tee — White</h3>
+              <p class="product-desc">Soft cotton, everyday comfort</p>
+              <div class="product-meta">
+                <div class="price">₹599</div>
+                <button class="btn add">Add</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" aria-labelledby="p2">
+            <div class="product-media" role="img" aria-label="Relaxed Shirt — Blue"
+              style="background-image:url('/blue.png');"></div>
+            <div class="product-body">
+              <h3 id="p2" class="product-title">Relaxed Shirt — Blue</h3>
+              <p class="product-desc">Breathable linen blend</p>
+              <div class="product-meta">
+                <div class="price">₹1,299</div>
+                <button class="btn add">Add</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" aria-labelledby="p3">
+            <div class="product-media" role="img" aria-label="Classic Jacket — Black"
+              style="background-image:url('/jacket.png');"></div>
+            <div class="product-body">
+              <h3 id="p3" class="product-title">Classic Jacket — Black</h3>
+              <p class="product-desc">Lightweight shell, winter ready</p>
+              <div class="product-meta">
+                <div class="price">₹3,199</div>
+                <button class="btn add">Add</button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="pagination">
+          <button class="page">«</button>
+          <button class="page active">1</button>
+          <button class="page">2</button>
+          <button class="page">3</button>
+          <button class="page">»</button>
+        </div>
+
+        <!-- Bestseller -->
+        <section class="bestseller" id="bestseller" aria-labelledby="bestseller-title">
+          <h3 id="bestseller-title">Top Sellers</h3>
+          <div class="b-grid">
+            <article class="small-card">
+              <div class="small-media" style="background-image:url('/trench.png');" role="img" aria-label="Trench Coat"></div>
+              <div class="small-body">
+                <strong>Trench Coat</strong>
+                <div class="muted">₹4,499</div>
+              </div>
+            </article>
+            <article class="small-card">
+              <div class="small-media" style="background-image:url('/summer.png');" role="img" aria-label="Summer Dress"></div>
+              <div class="small-body">
+                <strong>Summer Dress</strong>
+                <div class="muted">₹2,199</div>
+              </div>
+            </article>
+            <article class="small-card">
+              <div class="small-media" style="background-image:url('/lather.png');" role="img" aria-label="Leather Tote"></div>
+              <div class="small-body">
+                <strong>Leather Tote</strong>
+                <div class="muted">₹3,299</div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="testimonials" aria-labelledby="testi-title">
+          <h3 id="testi-title">What customers say</h3>
+          <div class="test-grid">
+            <blockquote class="quote">
+              <p>"Amazing quality and fast delivery!"</p>
+              <cite>— Aarti K.</cite>
+            </blockquote>
+            <blockquote class="quote">
+              <p>"Fit was perfect, excellent packaging."</p>
+              <cite>— Rohit S.</cite>
+            </blockquote>
+            <blockquote class="quote">
+              <p>"Customer service helped me with an exchange."</p>
+              <cite>— Priya M.</cite>
+            </blockquote>
+          </div>
+        </section>
+
+        <!-- Newsletter -->
+        <section class="newsletter" aria-labelledby="news-title">
+          <h3 id="news-title">Join our newsletter</h3>
+          <p class="muted">Get 10% off on your first order.</p>
+          <form class="newsletter-form" action="#" method="post" aria-label="Subscribe to newsletter">
+            <label for="email" class="visually-hidden">Email</label>
+            <input id="email" type="email" placeholder="Enter your email" required />
+            <button class="btn primary" type="submit">Subscribe</button>
+          </form>
+        </section>
+      </section>
+    </section>
+
+    <footer class="site-footer" id="contact" role="contentinfo">
+      <div class="container footer-grid">
+        <div>
+          <h4>Fashionista</h4>
+          <p class="muted">Modern, minimal fashion landing page — HTML & CSS only.</p>
+        </div>
+
+        <div>
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="#">Men</a></li>
+            <li><a href="#">Women</a></li>
+            <li><a href="#">Accessories</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Help</h4>
+          <ul>
+            <li><a href="#">Shipping</a></li>
+            <li><a href="#">Returns</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Follow</h4>
+          <p class="muted">IG • TW • FB</p>
+        </div>
+      </div>
+
+      <div class="container copyright">
+        <small>© <span id="year"></span> Fashionista • All rights reserved.</small>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // tiny helper to set copyright year and range output initial
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const pr = document.getElementById('priceRange');
+    const out = document.getElementById('priceOut');
+    if(pr && out){ out.value = pr.value; pr.oninput = ()=> out.value = pr.value; }
+  </script>
+</body>
+</html>
